@@ -5,9 +5,10 @@
   const owner = window.location.hostname.slice(0, -".github.io".length);
   const repository = window.location.pathname.split("/").filter(Boolean)[0];
   const asset = downloadLink.dataset.releaseAsset;
-  if (!owner || !repository || !asset) return;
+  const version = asset?.match(/^feedfence-(\d+\.\d+\.\d+)\.zip$/)?.[1];
+  if (!owner || !repository || !version) return;
 
-  downloadLink.href = `https://github.com/${owner}/${repository}/releases/latest/download/${asset}`;
+  downloadLink.href = `https://github.com/${owner}/${repository}/releases/download/v${version}/${asset}`;
   downloadLink.removeAttribute("download");
 
   const previewNote = document.querySelector("[data-preview-note]");

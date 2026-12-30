@@ -1,30 +1,33 @@
-# FeedFence 2.3.3
+# FeedFence 2.5.0
 
-FeedFence 2.3.3 improves throughput and reliability while continuing to pace
-X account-location requests conservatively.
+FeedFence recognizes posts on the redesigned X timeline again. Account
+indicators now show when a check is waiting, complete or paused.
 
-## Highlights
+## What's new since 2.3.3
 
-- Prioritizes visible accounts and discards stale queued checks.
-- Moves an in-flight lookup to another visible X tab when useful.
-- Learns a safer local request pace after a headerless rate limit.
-- Quarantines rejected account-query identifiers for the browser session.
-- Serializes and deduplicates explicit account-block actions.
-- Improves placement of account-location indicators across X layouts.
-- Adds direct links to the official FeedFence website.
-- Includes the FeedFence Proprietary Software License.
+- Saved results appear without waiting for a network request. New checks favor posts near the center of the screen and skip posts you scroll past quickly.
+- **Cache only** in the popup stops new automatic account requests. An in-flight check can still finish.
+- When X supplies a matching account ID, FeedFence can reuse an unexpired location after a username change. A reassigned handle stops using the previous account's location once the ID change is detected.
+- **Backup & restore** can export and merge saved accounts, settings and block history. Turning off caching keeps stored records.
+- Visible flags and matching profile bios can filter a post without an extra location request. X may still limit requests.
 
-## Package verification
+## Download and verify
 
-File: `feedfence-2.3.3.zip`
+Download **feedfence-2.5.0.zip** under **Assets**. GitHub's automatic source archives contain the distribution site.
 
-SHA-256: `cd3a4d95e9488e36143ea2a14ddbfb4eb8315c66e6d4cecf03e2667d1080775e`
+SHA-256
 
-## Manual installation
+```text
+030b894877d3c586a9e314e50aeaf8c361596173056122a782608e9066fbebcd
+```
 
-1. Extract the ZIP to a folder you want to keep.
-2. Open `chrome://extensions` or `brave://extensions`.
-3. Enable **Developer mode**.
-4. Select **Load unpacked** and choose the extracted FeedFence folder.
+## Update an unpacked copy
 
-This manually installed beta does not update automatically.
+Keep FeedFence installed. Export all data first if your current version offers
+that option. Replace the extension files in the same folder, click **Reload**
+on the FeedFence card in your browser's extensions manager, then refresh X.
+
+For a first installation, extract the ZIP, open `chrome://extensions` or
+`brave://extensions`, enable **Developer mode**, and use **Load unpacked**
+to select the folder containing `manifest.json`. This manual beta does not
+update automatically.
